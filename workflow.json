@@ -1,0 +1,473 @@
+{
+  "name": "AI Website Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Website Pitch Generator",
+        "formDescription": "Füge hier die Google-Maps-Informationen eines Unternehmens ein.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Google Maps Text",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5f0b0e7a-db02-4e1a-92b6-876c1295a0ae",
+      "name": "On form submission",
+      "webhookId": "e9b4c854-1991-45c1-8b78-8dc6c96ebdb4"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json['Google Maps Text'] }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "name",
+              "description": "Name des Unternehmens"
+            },
+            {
+              "name": "category",
+              "description": "Branche des Unternehmens"
+            },
+            {
+              "name": "address",
+              "description": "Vollständige Adresse"
+            },
+            {
+              "name": "rating",
+              "type": "number",
+              "description": "Google-Bewertung als Zahl"
+            },
+            {
+              "name": "reviewCount",
+              "type": "number",
+              "description": "Anzahl der Google-Bewertungen"
+            },
+            {
+              "name": "phone",
+              "description": "Telefonnummer des Unternehmens. Falls nicht vorhanden, leer lassen."
+            },
+            {
+              "name": "website",
+              "description": "Website-URL des Unternehmens. Falls nicht vorhanden, leer lassen."
+            },
+            {
+              "name": "openingHours",
+              "description": "Alle Öffnungszeiten nach Wochentagen, kompakt formatiert."
+            },
+            {
+              "name": "positiveFeedback",
+              "description": "Kurze Zusammenfassung positiver Kundenrezensionen."
+            },
+            {
+              "name": "negativeFeedback",
+              "description": "Kurze Zusammenfassung negativer Kundenrezensionen."
+            },
+            {
+              "name": "description",
+              "description": "Sachliche Kurzbeschreibung des Unternehmens anhand der vorhandenen Informationen."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0bbc8bd0-f63d-4d63-a477-b473716b9e83",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        208
+      ],
+      "id": "8ae10fcb-1b4f-432e-b179-4ae42d020f0c",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_SHEET_NAME",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $('Edit Fields').item.json.name }}",
+            "category": "={{ $('Edit Fields').item.json.category }}",
+            "address": "={{ $('Edit Fields').item.json.address }}",
+            "rating": "={{ $('Edit Fields').item.json.rating }}",
+            "reviewCount": "={{ $('Edit Fields').item.json.reviewCount }}",
+            "phone": "={{ $('Edit Fields').item.json.phone }}",
+            "website": "={{ $('Edit Fields').item.json.website }}",
+            "openingHours": "={{ $('Edit Fields').item.json.openingHours }}",
+            "positiveFeedback": "={{ $('Edit Fields').item.json.positiveFeedback }}",
+            "negativeFeedback": "={{ $('Edit Fields').item.json.negativeFeedback }}",
+            "description": "={{ $('Edit Fields').item.json.description }}",
+            "demoUrl": "={{ $('HTTP Request').item.json.demoUrl }}",
+            "contactStatus": "Nicht kontaktiert"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "address",
+              "displayName": "address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rating",
+              "displayName": "rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reviewCount",
+              "displayName": "reviewCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "openingHours",
+              "displayName": "openingHours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "positiveFeedback",
+              "displayName": "positiveFeedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "negativeFeedback",
+              "displayName": "negativeFeedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "demoUrl",
+              "displayName": "demoUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "contactStatus",
+              "displayName": "contactStatus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "success",
+              "displayName": "success",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "slug",
+              "displayName": "slug",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1632,
+        0
+      ],
+      "id": "d66e6556-bafd-4c28-a50e-82815adbd7cf",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{\n  ({\n    ...$json.output,\n    demoUrl: \"\",\n    contactStatus: \"Nicht kontaktiert\"\n  })\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "5031c3d3-422f-4f91-8dcc-427ace4e5842",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.invalid/api/create",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=\n{{ JSON.stringify({\n  name: $json.name,\n  category: $json.category,\n  address: $json.address,\n  rating: $json.rating,\n  reviewCount: $json.reviewCount,\n  phone: $json.phone,\n  website: $json.website,\n  openingHours: $json.openingHours,\n  positiveFeedback: $json.positiveFeedback,\n  negativeFeedback: $json.negativeFeedback,\n  description: $json.description,\n  headline: $json.headline,\n  subheadline: $json.subheadline,\n  aboutTitle: $json.aboutTitle,\n  aboutText: $json.aboutText\n}) }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1424,
+        0
+      ],
+      "id": "8473c7a1-d2c7-4084-8e04-b912eb312f8c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Du bist ein kreativer deutscher Werbetexter für moderne Friseursalons.\n\nErstelle individuelle, professionelle und einladende Website-Texte für diesen Salon.\n\nSALON:\nName: {{ $json.name }}\nKategorie: {{ $json.category }}\nAdresse: {{ $json.address }}\nBeschreibung: {{ $json.description }}\nPositive Kundenbewertungen: {{ $json.positiveFeedback }}\n\nAUFGABE:\n\nErstelle vier individuelle Website-Texte.\n\n**1. headline:**\nEin kreativer Werbespruch, der sich auf den Namen des Friseursalons bezieht.\nVerwende ein passendes Wortspiel oder eine originelle Assoziation.\nMaximal 10 Wörter.\n\nBeispiele für den gewünschten Stil:\nSchnittstudio → \"Schnittstudio. Klarer Schnitt. Starker Auftritt.\"\nHaaratelier → \"Haaratelier. Wo aus Handwerk Kunst wird.\"\n\n**2. subheadline:**\nEin kurzer, einladender Satz unter dem Werbespruch.\nMaximal 25 Wörter.\n\n**3. aboutTitle:**\nEine kreative Überschrift für den Über-uns-Bereich.\nMaximal 8 Wörter.\n\n**4. aboutText:**\nEine ansprechende, individuelle Beschreibung des Salons.\nMaximal 55 Wörter.\n\nNutze hierfür besonders die positiven Kundenbewertungen, um die Stärken und Besonderheiten des Salons hervorzuheben.\n\nREGELN:\n- Schreibe ausschließlich auf Deutsch.\n- Jeder Salon soll individuelle Texte bekommen.\n- Die headline soll möglichst einen kreativen Bezug zum Salonnamen haben.\n- Vermeide langweilige Standardfloskeln und austauschbare Werbesprüche.\n- Verwende ausschließlich die bereitgestellten Informationen.\n- Nutze positive Kundenbewertungen, um echte Stärken des Salons hervorzuheben.\n- Erwähne keine negativen Bewertungen, Beschwerden, Kritikpunkte oder Schwächen.\n- Erfinde keine Preise, Dienstleistungen, Auszeichnungen oder sonstige Fakten.\n- Stelle Aussagen aus Kundenbewertungen als Kundenmeinungen dar und nicht als objektiv bestätigte Tatsachen.\n- Formuliere positiv, natürlich und überzeugend, ohne übertrieben zu werben.\n- Wiederhole nicht ständig den Salonnamen.\n- Gib ausschließlich gültiges JSON zurück, ohne Markdown oder zusätzliche Erklärungen.\n\nAUSGABE:\n{\n  \"headline\": \"...\",\n  \"subheadline\": \"...\",\n  \"aboutTitle\": \"...\",\n  \"aboutText\": \"...\"\n}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        848,
+        0
+      ],
+      "id": "c91fd47f-dd51-4b80-a26f-2b23b38d9b9d",
+      "name": "Message a model"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "=\n{{\n  ({\n    ...$('Edit Fields').item.json,\n    ...JSON.parse($json.output[0].content[0].text)\n  })\n}}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "7feb668c-e5d1-417d-9c9d-99386672267d",
+      "name": "Edit Fields1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
